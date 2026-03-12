@@ -1,0 +1,122 @@
+:root {
+    --primary: #00b7af;
+    --dark: #10181f;
+    --light: #ffffff;
+    --secondary: #6a7071;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.hello-text {
+    font-size: 15vw;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5vw;
+    display: flex;
+    gap: 3vw;
+    z-index: 20;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.word {
+    background: linear-gradient(135deg, var(--light) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.subtitle {
+    font-size: 3vw;
+    color: var(--secondary);
+    margin-top: 2vw;
+    font-weight: 300;
+    letter-spacing: 0.2vw;
+    opacity: 0;
+    z-index: 20;
+}
+
+/* Background Animations */
+.animated-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,183,175,0.2) 0%, rgba(16,24,31,0) 70%);
+}
+
+.circle-1 {
+    width: 80vw;
+    height: 80vw;
+    top: -20vw;
+    left: -20vw;
+    animation: float 20s infinite ease-in-out;
+}
+
+.circle-2 {
+    width: 60vw;
+    height: 60vw;
+    bottom: -10vw;
+    right: -10vw;
+    background: radial-gradient(circle, rgba(106,112,113,0.15) 0%, rgba(16,24,31,0) 70%);
+    animation: float 25s infinite ease-in-out reverse;
+}
+
+.circle-3 {
+    width: 40vw;
+    height: 40vw;
+    top: 40%;
+    left: 40%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(16,24,31,0) 70%);
+    animation: float 15s infinite ease-in-out 5s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(5vw, -5vw) scale(1.1);
+    }
+    66% {
+        transform: translate(-3vw, 4vw) scale(0.9);
+    }
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+}
